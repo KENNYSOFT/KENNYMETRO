@@ -6,7 +6,7 @@ import kr.kennysoft.kennymetro.seoul.TrainPositionDto
  * 지금 탈 수 있는 열차 한 대.
  *
  * @param trainNo 실시간 위치가 준 열차번호. 편성번호를 주는 노선은 편성번호의 숫자만 온다.
- * @param displayNo 화면에 적을 차호. 신분당선은 편성번호(D23), 용인경전철은 차호(Y129)이고,
+ * @param displayNo 화면에 적을 차호. 신분당선은 편성번호(D23), 용인 에버라인은 차호(Y129)이고,
  *                  다른 노선은 `trainNo` 와 같다.
  * @param destination 종착역. 신분당선의 정자행처럼 노선 끝까지 가지 않는 열차가 있어
  *                    이 값이 열차를 고르는 기준이 된다. 실시간 종착역이 진행 방향과 어긋나고
@@ -19,8 +19,8 @@ import kr.kennysoft.kennymetro.seoul.TrainPositionDto
  * @param fleet 몇 차분 차량인지. 편성번호로 차량을 특정할 수 있는 노선에만 있다.
  * @param status 현재역에 들어오는 중인지, 서 있는지, 떠났는지. 화면이 역과 역 사이에 놓는 근거다.
  *               API 가 모르는 값을 주면 null 이고, 화면은 역에 선 것으로 그린다.
- * @param elapsedSeconds 그 상태가 된 뒤 흐른 초. 용인경전철만 준다.
- * @param segmentSeconds 떠난 역에서 다음 역까지 걸리는 초. 용인경전철이 달리는 중일 때만 있다. 화면은
+ * @param elapsedSeconds 그 상태가 된 뒤 흐른 초. 용인 에버라인만 준다.
+ * @param segmentSeconds 떠난 역에서 다음 역까지 걸리는 초. 용인 에버라인이 달리는 중일 때만 있다. 화면은
  *                       흐른 초를 이것으로 나눠 역 사이 어디쯤인지 그린다.
  * @param scheduled 실시간 위치가 아니라 시간표로 자리를 계산한 열차인지. 실시간 위치가 빠지는 구간을 달리는
  *                  광명셔틀만 그렇다(DESIGN.md 2.2.3). 화면은 시간표로 그린 열차라고 적는다.

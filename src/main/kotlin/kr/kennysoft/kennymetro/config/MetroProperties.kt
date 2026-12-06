@@ -86,7 +86,7 @@ data class LineConfig(
     val keyStations: List<String> = emptyList(),
     /** 편성번호로 차량을 특정할 수 있는 노선에만 있다. */
     val fleet: FleetConfig? = null,
-    /** 열차번호가 편성번호인 노선의 표기 규칙. 신분당선과 용인경전철만 있다. */
+    /** 열차번호가 편성번호인 노선의 표기 규칙. 신분당선과 용인 에버라인만 있다. */
     val trainNo: TrainNoConfig? = null,
     /** 이 노선 열차가 평소 가는 종착역. 비어 있으면 역 목록의 양 끝이다. 순환선은 반드시 적는다. */
     val termini: List<String> = emptyList(),
@@ -112,7 +112,7 @@ data class LineConfig(
     val noService: List<String> = emptyList(),
     /**
      * 실시간 위치에 섞여 오는 다른 노선 열차의 번호 머리. 이 번호로 시작하는 열차는 이 뷰에 그리지
-     * 않는다. 수인분당선 응답에 같은 선로를 쓰는 4호선 열차(4000번대)가 섞여 온다(DESIGN.md 2.2.1).
+     * 않는다. 수인·분당선 응답에 같은 선로를 쓰는 4호선 열차(4000번대)가 섞여 온다(DESIGN.md 2.2.1).
      */
     val foreignTrainPrefixes: List<String> = emptyList(),
     /**
@@ -146,14 +146,14 @@ data class FleetConfig(
  *
  * <p>
  * 두 노선 모두 실시간 API 가 편성번호의 숫자만 준다. 신분당선의 1~23 은 편성번호 D01~D23 이고,
- * 용인경전철의 1~30 은 차호 Y101~Y130 이다(DESIGN.md 2.2, 2.4).
+ * 용인 에버라인의 1~30 은 차호 Y101~Y130 이다(DESIGN.md 2.2, 2.4).
  */
 data class TrainNoConfig(
-    /** 편성번호 앞에 붙이는 글자. 신분당선은 D, 용인경전철은 Y 다. */
+    /** 편성번호 앞에 붙이는 글자. 신분당선은 D, 용인 에버라인은 Y 다. */
     val prefix: String,
-    /** 열차번호에 더하는 수. 용인경전철은 백 자리에 1이 붙어 100 을 더한다. */
+    /** 열차번호에 더하는 수. 용인 에버라인은 백 자리에 1이 붙어 100 을 더한다. */
     val offset: Int = 0,
-    /** 더한 수를 채울 자릿수. 신분당선은 2, 용인경전철은 3 이다. */
+    /** 더한 수를 채울 자릿수. 신분당선은 2, 용인 에버라인은 3 이다. */
     val digits: Int,
 )
 

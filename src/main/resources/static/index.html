@@ -358,13 +358,13 @@
 <div id="lines"></div>
 
 <footer>
-  <div>자료: 서울시 실시간 지하철 정보, 용인경전철. 환승 문 위치와 편성 차수의 출처는 노선마다 적었습니다.</div>
+  <div>자료: 서울시 실시간 지하철 정보, 용인 에버라인. 환승 문 위치와 편성 차수의 출처는 노선마다 적었습니다.</div>
   <div id="license"></div>
 </footer>
 
 <script>
 const REFRESH_MS = 30000;
-/** 역 사이에 놓인 열차를 다시 그리는 주기. 용인경전철은 한 역 사이가 1분에서 3분이라 이 정도면 나아가는 게 보인다. */
+/** 역 사이에 놓인 열차를 다시 그리는 주기. 용인 에버라인은 한 역 사이가 1분에서 3분이라 이 정도면 나아가는 게 보인다. */
 const SHIFT_MS = 5000;
 const STORAGE_KEY = 'kennymetro.view';
 
@@ -840,7 +840,7 @@ function placeTrains(section, line, trains, fetchedAt) {
   rail.querySelectorAll('.lane').forEach(l => l.replaceChildren());
   rail.querySelectorAll('.stop.far').forEach(row => row.remove());
   const layout = layoutOf(line);
-  // 용인경전철이 역 사이 어디쯤인지는 받은 뒤 흐른 시간까지 더해 정한다.
+  // 용인 에버라인이 역 사이 어디쯤인지는 받은 뒤 흐른 시간까지 더해 정한다.
   const fetched = fetchedAt ? new Date(fetchedAt).getTime() : Date.now();
   const byStation = new Map();
   let known = 0;
@@ -952,7 +952,7 @@ function centerOf(rect) {
 /**
  * 그 열차가 현재역에서 몇 역만큼 떨어져 있는지. 목록 아래쪽이 양수다.
  *
- * 용인경전철은 떠난 뒤 흐른 초에 응답을 받은 뒤 흐른 시간을 더해 소요시간으로 나눈다. 그래서 다시
+ * 용인 에버라인은 떠난 뒤 흐른 초에 응답을 받은 뒤 흐른 시간을 더해 소요시간으로 나눈다. 그래서 다시
  * 받지 않아도 다시 그릴 때마다 조금씩 나아간다.
  */
 function offsetOf(chip) {
@@ -1679,7 +1679,7 @@ async function refresh(line) {
   const section = document.querySelector('.line[data-slug="' + line.slug + '"]');
   if (!section || !isOpen(line.slug)) return;
   const status = section.querySelector('.line-status');
-  // 인천1호선과 인천2호선은 실시간 위치를 받을 곳이 없다. 역과 환승 문만 보여 준다.
+  // 인천 1호선과 인천 2호선은 실시간 위치를 받을 곳이 없다. 역과 환승 문만 보여 준다.
   if (!line.live) {
     status.textContent = '실시간 위치는 추후 지원 예정';
     return;
@@ -1791,7 +1791,7 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') refreshOpen();
 });
 
-// 용인경전철은 다시 받지 않아도 흐른 시간만큼 역 사이를 나아가게 그린다. 폭이 바뀌면 줄 높이가 달라져
+// 용인 에버라인은 다시 받지 않아도 흐른 시간만큼 역 사이를 나아가게 그린다. 폭이 바뀌면 줄 높이가 달라져
 // 역 사이 자리를 다시 잰다.
 const shiftAll = () => document.querySelectorAll('.rail').forEach(shiftChips);
 setInterval(shiftAll, SHIFT_MS);

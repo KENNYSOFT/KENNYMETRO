@@ -57,7 +57,7 @@ seoul-subway:
   # 그 날 쓴 호출이 이어지게 한다 (README 배포 절차). 없으면 만든다.
   call-log-path: ${KENNYMETRO_CALL_LOG:data/api-calls.log}
 
-# 용인경전철. 인증이 없고 호출 제한도 공지되어 있지 않아 위 예산에 들지 않는다.
+# 용인 에버라인. 인증이 없고 호출 제한도 공지되어 있지 않아 위 예산에 들지 않는다.
 everline:
   base-url: https://everlinecu.com
   request-timeout: 5s

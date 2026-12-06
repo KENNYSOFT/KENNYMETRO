@@ -46,7 +46,7 @@ class LineController(
         focusTo = focusTo,
         keyStations = ArrayList(keyStations),
         fleet = fleet,
-        // 용인경전철은 다른 엔드포인트라 하루 1,000회 예산에 들지 않는다.
+        // 용인 에버라인은 다른 엔드포인트라 하루 1,000회 예산에 들지 않는다.
         budgeted = source == LineSource.SEOUL,
         live = source != LineSource.NONE,
         extraDestinations = ArrayList(anchors.keys),

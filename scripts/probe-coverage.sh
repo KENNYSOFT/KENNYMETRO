@@ -91,8 +91,8 @@ while IFS=$'\t' read -r name stations; do
   fi
 done <<< "$targets"
 
-# 용인경전철은 공식 실시간 페이지가 쓰는 엔드포인트. 인증과 호출 제한이 없다.
-printf '\n%s\n' "용인경전철 (everlinecu):"
+# 용인 에버라인은 공식 실시간 페이지가 쓰는 엔드포인트. 인증과 호출 제한이 없다.
+printf '\n%s\n' "용인 에버라인 (everlinecu):"
 ever=$(curl -sSL --max-time 20 "https://everlinecu.com/api/api009.json" || echo '{}')
 printf '  열차수: %s\n' "$(printf '%s' "$ever" | jq -r '(.data // []) | length')"
 printf '  표본: %s\n' "$(printf '%s' "$ever" | jq -rc '(.data // [])[0] // "없음"')"

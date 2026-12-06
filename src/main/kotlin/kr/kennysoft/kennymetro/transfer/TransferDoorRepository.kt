@@ -23,7 +23,7 @@ import org.springframework.stereotype.Component
  * 데이터와 같은 파일에 있어야 한쪽만 고쳐지는 일이 없다. CC BY 조건이라 화면에서 뺄 수 없다.
  *
  * <p>
- * 지선마다 뷰를 둔 노선(1호선, 5호선, 경의중앙선)은 원본 문서가 하나라 파일도 하나를
+ * 지선마다 뷰를 둔 노선(1호선, 5호선, 경의·중앙선)은 원본 문서가 하나라 파일도 하나를
  * 나눠 쓴다. 각 뷰는 자기 목록에 있는 역만 가져가고, 나눠 쓰는 뷰 어디에도 없는 역은 오타로
  * 보고 기동을 실패시킨다.
  *
@@ -136,7 +136,7 @@ class TransferDoorRepository(private val catalog: LineCatalog) {
      * <p>
      * 방면이 비어 있으면 어느 쪽으로 가든 같은 문이라 양쪽에 둔다. 다만 열차가 한쪽으로만 들어오는
      * 역은 그쪽에만 둔다. 구간의 첫 역에는 앞쪽으로 가는 열차만, 끝 역에는 뒤쪽으로 가는 열차만
-     * 들어온다. 목록의 양 끝(수인분당선 청량리와 인천)이 그렇고, 열차가 다니지 않는 역 바로 옆의
+     * 들어온다. 목록의 양 끝(수인·분당선 청량리와 인천)이 그렇고, 열차가 다니지 않는 역 바로 옆의
      * 역(GTX-A 수서)도 그렇다. 6호선 순환 구간은 lines.yml 의 down-only 로 안다. 순환선은 끝이
      * 없고 방면을 외선과 내선으로 적으므로 좌우 이름과 그대로 견준다.
      */
@@ -194,7 +194,7 @@ class TransferDoorRepository(private val catalog: LineCatalog) {
      * 다른 계통의 다음 역이 나온다(5호선 강동의 마천 방면을 하남 뷰에서 풀면 길동이 된다). 뷰마다
      * 구해 하나로 모일 때만 쓴다. 1호선 종로3가의 "인천/신창/서동탄" 은 두 뷰 모두 종각이지만,
      * 강동의 "하남검단산/마천" 은 지선마다 다음 역이 달라 하나로 말할 수 없다. 우리가 담지 않은
-     * 노선(인천1호선)과 여러 노선을 한 줄에 적은 줄은 풀지 않는다.
+     * 노선(인천 1호선)과 여러 노선을 한 줄에 적은 줄은 풀지 않는다.
      */
     private fun targetNextOf(targetLine: String, targetDirection: String?, station: String): String? {
         if (targetDirection == null || '/' in targetLine) return null

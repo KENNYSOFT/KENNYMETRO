@@ -31,7 +31,7 @@ import java.util.concurrent.locks.ReentrantLock
  * <p>
  * <b>예산은 노선 수만큼 나뉜다.</b> 화면이 다섯 노선을 한꺼번에 폴링하면 한 노선일
  * 때의 다섯 배가 나간다. 그래서 화면은 펼친 노선만 요청하고, 서버는 나간 호출 수를
- * 세어 응답에 실어 보낸다. 용인경전철은 다른 엔드포인트라 이 예산에 들지 않는다.
+ * 세어 응답에 실어 보낸다. 용인 에버라인은 다른 엔드포인트라 이 예산에 들지 않는다.
  */
 @Service
 class TrainPositionService(

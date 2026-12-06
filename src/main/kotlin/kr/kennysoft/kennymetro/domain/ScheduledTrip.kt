@@ -66,7 +66,7 @@ private const val WAIT_AT_ORIGIN_SECONDS = 10 * 60
 
 /**
  * 시간표로 아는 운행이 그 시각에 있는 자리. 역을 떠난 뒤라면 그 역을 떠난 뒤 흐른 초와 다음 역까지 걸리는
- * 초를 함께 든다. 화면은 용인경전철처럼 이 둘로 역 사이 어디쯤인지 그린다.
+ * 초를 함께 든다. 화면은 용인 에버라인처럼 이 둘로 역 사이 어디쯤인지 그린다.
  */
 data class ScheduledPosition(
     val trip: ScheduledTrip,

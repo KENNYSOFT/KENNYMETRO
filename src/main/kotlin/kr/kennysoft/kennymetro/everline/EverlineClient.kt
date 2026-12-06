@@ -15,7 +15,7 @@ import java.net.http.HttpClient
 import java.time.Duration
 
 /**
- * 용인경전철 접속 설정. 공식 실시간 페이지가 쓰는 엔드포인트라 인증이 없고 호출 제한도
+ * 용인 에버라인 접속 설정. 공식 실시간 페이지가 쓰는 엔드포인트라 인증이 없고 호출 제한도
  * 공지되어 있지 않다.
  */
 @ConfigurationProperties(prefix = "everline")
@@ -25,7 +25,7 @@ data class EverlineProperties(
 )
 
 /**
- * 용인경전철 실시간 위치 호출자.
+ * 용인 에버라인 실시간 위치 호출자.
  *
  * <p>
  * 서울시 API 와 달리 노선을 지정하지 않는다. 노선이 하나뿐이라 엔드포인트가 그 노선의
@@ -52,7 +52,7 @@ class EverlineClient(private val properties: EverlineProperties) {
             .body(EverlineResponse::class.java)
 
         if (response?.data == null) {
-            log.warn("용인경전철 실시간 위치 응답이 비었다")
+            log.warn("용인 에버라인 실시간 위치 응답이 비었다")
             return emptyList()
         }
         return response.data
@@ -112,7 +112,7 @@ fun EverlineTrainDto.toTrain(line: Line): Train? {
         currentStation = line.stations[currentIndex],
         destination = line.stations[destinationIndex],
         direction = direction,
-        // 이 엔드포인트에는 막차와 급행 표시가 없다. 용인경전철은 급행 운행도 없다.
+        // 이 엔드포인트에는 막차와 급행 표시가 없다. 용인 에버라인은 급행 운행도 없다.
         isLastTrain = false,
         isExpress = false,
         kind = null,
