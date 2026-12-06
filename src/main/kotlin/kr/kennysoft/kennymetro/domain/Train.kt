@@ -5,6 +5,9 @@ import kr.kennysoft.kennymetro.seoul.TrainPositionDto
 /**
  * 지금 탈 수 있는 열차 한 대.
  *
+ * @param trainNo 실시간 위치가 준 열차번호. 편성번호를 주는 노선은 편성번호의 숫자만 온다.
+ * @param displayNo 화면에 적을 차호. 신분당선은 편성번호(D23), 용인경전철은 차호(Y129)이고,
+ *                  다른 노선은 `trainNo` 와 같다.
  * @param destination 종착역. 신분당선의 정자행처럼 노선 끝까지 가지 않는 열차가 있어
  *                    이 값이 열차를 고르는 기준이 된다. 실시간 종착역이 진행 방향과 어긋나고
  *                    시간표로도 찾지 못하면 null 이다(DESIGN.md 2.2.2).
@@ -24,6 +27,7 @@ import kr.kennysoft.kennymetro.seoul.TrainPositionDto
  */
 data class Train(
     val trainNo: String,
+    val displayNo: String,
     val currentStation: String,
     val destination: String?,
     val direction: Direction,
@@ -156,6 +160,7 @@ private fun TrainPositionDto.toLinearTrain(line: Line, currentIndex: Int, termin
 
     return Train(
         trainNo = trainNo,
+        displayNo = line.displayTrainNo(trainNo),
         currentStation = statnNm,
         destination = terminal,
         direction = if (destination.index > currentIndex) Direction.DOWN else Direction.UP,
@@ -177,6 +182,7 @@ private fun TrainPositionDto.toLinearTrain(line: Line, currentIndex: Int, termin
  */
 private fun TrainPositionDto.toTrainWithoutDestination(line: Line) = Train(
     trainNo = trainNo,
+    displayNo = line.displayTrainNo(trainNo),
     currentStation = statnNm,
     destination = null,
     direction = line.directionOf(updnLine),
@@ -215,6 +221,7 @@ private fun TrainPositionDto.toCircularTrain(line: Line): Train? {
 
     return Train(
         trainNo = trainNo,
+        displayNo = line.displayTrainNo(trainNo),
         currentStation = statnNm,
         destination = statnTnm,
         direction = line.directionOf(updnLine),

@@ -87,6 +87,7 @@ data class ScheduledPosition(
         if (destination.index == currentIndex) return null
         return Train(
             trainNo = trip.trainNo,
+            displayNo = line.displayTrainNo(trip.trainNo),
             currentStation = station,
             destination = trip.terminal,
             direction = if (destination.index > currentIndex) Direction.DOWN else Direction.UP,

@@ -64,6 +64,10 @@ data class Line(
     val keyStations: List<String>,
     val fleet: Fleet?,
     /**
+     * 열차번호를 편성번호로 적는 규칙. 신분당선과 용인경전철만 있다.
+     */
+    val trainNoFormat: TrainNoFormat?,
+    /**
      * 이 노선 열차가 평소 가는 종착역. 여기 없는 목록 안의 종착역은 그 사이면 단축, 바깥이면
      * 연장이다. 수인분당선은 왕십리가 평소 종착이라 청량리행이 연장으로 잡힌다. 순환선은 바깥이
      * 없어 여기 없는 종착역이 모두 단축이다.
@@ -150,6 +154,9 @@ data class Line(
     /** 다른 노선 열차라 이 뷰에 그리지 않는지. */
     fun isForeign(trainNo: String): Boolean = foreignTrainPrefixes.any { trainNo.startsWith(it) }
 
+    /** 화면에 적을 열차 번호. 편성번호를 주는 노선만 `D23`, `Y129` 처럼 바꾼다. */
+    fun displayTrainNo(trainNo: String): String = trainNoFormat?.labelFor(trainNo) ?: trainNo
+
     /** 실시간 위치의 `directAt` 값이 이 노선에서 뜻하는 열차 종류. 보통 열차면 null 이다. */
     fun kindOf(directAt: String): String? = kindsByDirectAt[directAt]
 
@@ -201,11 +208,11 @@ enum class ServiceKind {
 data class Destination(val index: Int, val service: ServiceKind)
 
 /**
- * 편성번호로 차량을 특정할 수 있는 노선의 도입 차수.
+ * 차수별 편성 범위가 알려진 노선의 도입 차수.
  *
  * <p>
- * 신분당선만 열차번호가 편성번호다. 회차 순간에 번호가 유지되는 것으로 확인했다
- * (DESIGN.md 2.2). 다른 노선은 4자리 운행번호라 어느 차량인지 알 수 없다.
+ * 지금은 신분당선뿐이다. 회차 순간에도 열차번호가 유지되는 것으로 편성번호임을 확인했다
+ * (DESIGN.md 2.2). 용인경전철도 열차번호가 편성번호지만 차수를 나눌 출처가 없다.
  */
 data class Fleet(
     val sourceDocument: String,
@@ -229,3 +236,24 @@ data class FleetGeneration(
     val note: String,
     val url: String,
 )
+
+/**
+ * 열차번호를 편성번호 표기로 바꾸는 규칙.
+ *
+ * <p>
+ * 신분당선의 열차번호 1~23 은 편성번호 D01~D23 이고, 용인경전철의 1~30 은 차호 Y101~Y130 이다.
+ * 둘 다 실시간 API 가 편성번호의 숫자만 준다. D023 은 D23편성 6호차의 차량번호라 편성번호로
+ * 쓰지 않는다.
+ */
+data class TrainNoFormat(
+    val prefix: String,
+    val offset: Int,
+    val digits: Int,
+) {
+
+    /** 그 열차의 편성번호. 숫자가 아니면 원문을 그대로 둔다. */
+    fun labelFor(trainNo: String): String {
+        val no = trainNo.toIntOrNull() ?: return trainNo
+        return prefix + (no + offset).toString().padStart(digits, '0')
+    }
+}

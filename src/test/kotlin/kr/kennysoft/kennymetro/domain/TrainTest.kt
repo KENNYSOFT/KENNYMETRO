@@ -98,6 +98,18 @@ class TrainTest : FreeSpec({
         train.kind shouldBe "급행"
     }
 
+    "편성번호를 주는 노선은 화면에 적을 차호를 함께 싣는다" {
+        // given - 신분당선의 열차번호 23 은 편성번호 D23 이다.
+        val dto = position(current = "판교", terminal = "광교", updnLine = "1", trainNo = "23")
+
+        // when
+        val train = dto.toTrain(TestLines.shinbundang)!!
+
+        // then - 원래 값은 열차를 찾는 데 계속 쓰고, 화면은 차호를 읽는다.
+        train.trainNo shouldBe "23"
+        train.displayNo shouldBe "D23"
+    }
+
     "열차 종류는 노선마다 directAt 값의 뜻을 따라 옮긴다" {
         // given - 9호선은 1 이 급행이지만 공항철도는 1 이 승차권을 따로 끊는 직통이다. 경춘선의 ITX-청춘은 9 로 온다.
         fun trainOf(slug: String, current: String, terminal: String, directAt: String) =

@@ -86,6 +86,18 @@ class EverlineTrainTest : FreeSpec({
         train.segmentSeconds.shouldBeNull()
     }
 
+    "열차번호를 차호 Y101 로 적는다" {
+        // given - TrainNo 1 은 차호 Y101 이다.
+        val dto = position(station = "Y121", destination = "Y110")
+
+        // when
+        val train = dto.toTrain(TestLines.everline)!!
+
+        // then
+        train.trainNo shouldBe "1"
+        train.displayNo shouldBe "Y101"
+    }
+
     "모르는 상태 값이면 비워 역에 선 것으로 그리게 한다" {
         // given
         val dto = position(station = "Y118", destination = "Y124", statusCode = "9", time = "16")

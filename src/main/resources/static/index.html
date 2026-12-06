@@ -1014,7 +1014,7 @@ function trainChip(line, t, at, fetched) {
   chip.appendChild(el('span', 'dst', t.destination == null ? '행선지 불명' : t.destination + '행'));
   if (t.isLastTrain) chip.appendChild(el('span', 'tag', '막차'));
   if (t.scheduled) chip.appendChild(el('span', 'sched', '시간표'));
-  chip.appendChild(el('span', 'no', t.trainNo));
+  chip.appendChild(el('span', 'no', t.displayNo));
   if (title.length) chip.title = title.join('\n');
   return chip;
 }

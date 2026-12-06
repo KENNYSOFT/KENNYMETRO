@@ -92,6 +92,8 @@ start_app
 
 BODY=$(curl -sf "$BASE/api/lines/shinbundang/trains") || fail "열차 목록을 받지 못했다"
 echo "$BODY" | grep -q '"trainNo":"11"' || fail "11번 열차가 응답에 없다: $BODY"
+# 화면은 운행번호 대신 차호를 적는다. 신분당선 11 은 편성번호 D11 이다.
+echo "$BODY" | grep -q '"displayNo":"D11"' || fail "신분당선 차호가 D11 이 아니다: $BODY"
 # 진입, 도착, 출발. 화면이 역과 역 사이에 그리는 근거라 빠지면 모든 열차가 역에 선 것으로 보인다.
 echo "$BODY" | grep -q '"trainNo":"11"[^}]*"status":"DEPARTED"' || fail "11번 열차의 출발 상태가 응답에 없다: $BODY"
 echo "$BODY" | grep -q '"trainNo":"13"' && fail "종착 처리 중인 13번이 응답에 들어갔다: $BODY"

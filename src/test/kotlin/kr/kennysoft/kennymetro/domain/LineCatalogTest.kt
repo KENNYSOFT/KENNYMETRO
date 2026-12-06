@@ -70,7 +70,7 @@ class LineCatalogTest : FreeSpec({
     }
 
     "편성 범위를 벗어나거나 숫자가 아니면 차수가 없다" {
-        // given - 다른 노선은 4자리 운행번호라 이 자리에 들어와도 차수가 나오면 안 된다.
+        // given - 편성 범위 밖의 값과 숫자가 아닌 값.
         val fleet = TestLines.shinbundang.fleet.shouldNotBeNull()
 
         // when & then
@@ -80,10 +80,21 @@ class LineCatalogTest : FreeSpec({
         fleet.labelFor("A1").shouldBeNull()
     }
 
-    "편성번호로 차량을 특정할 수 없는 노선에는 차수가 없다" {
-        // given & when & then
+    "차수 출처가 없는 노선에는 차수가 없다" {
+        // given & when & then - 용인경전철도 열차번호가 편성번호지만 차수를 나눌 출처가 없다.
         TestLines.line2.fleet.shouldBeNull()
         TestLines.everline.fleet.shouldBeNull()
+    }
+
+    "편성번호를 주는 노선은 차호로 적고 나머지는 운행번호 그대로 적는다" {
+        // given & when & then - 신분당선의 23 은 편성번호 D23 이다. D023 은 6호차 차량번호라 쓰지 않는다.
+        TestLines.shinbundang.displayTrainNo("1") shouldBe "D01"
+        TestLines.shinbundang.displayTrainNo("23") shouldBe "D23"
+        TestLines.everline.displayTrainNo("1") shouldBe "Y101"
+        TestLines.everline.displayTrainNo("30") shouldBe "Y130"
+        // 다른 노선은 운행번호를 그대로 쓴다.
+        TestLines.line2.displayTrainNo("2495") shouldBe "2495"
+        TestLines.bySlug("airport").displayTrainNo("A1027") shouldBe "A1027"
     }
 
     "환승 노선 색의 키가 온전히 들어온다" {

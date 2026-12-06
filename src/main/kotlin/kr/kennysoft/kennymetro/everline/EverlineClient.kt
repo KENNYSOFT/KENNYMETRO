@@ -108,6 +108,7 @@ fun EverlineTrainDto.toTrain(line: Line): Train? {
     }
     return Train(
         trainNo = trainNo,
+        displayNo = line.displayTrainNo(trainNo),
         currentStation = line.stations[currentIndex],
         destination = line.stations[destinationIndex],
         direction = direction,

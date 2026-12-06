@@ -86,6 +86,8 @@ data class LineConfig(
     val keyStations: List<String> = emptyList(),
     /** 편성번호로 차량을 특정할 수 있는 노선에만 있다. */
     val fleet: FleetConfig? = null,
+    /** 열차번호가 편성번호인 노선의 표기 규칙. 신분당선과 용인경전철만 있다. */
+    val trainNo: TrainNoConfig? = null,
     /** 이 노선 열차가 평소 가는 종착역. 비어 있으면 역 목록의 양 끝이다. 순환선은 반드시 적는다. */
     val termini: List<String> = emptyList(),
     /**
@@ -137,6 +139,22 @@ data class FleetConfig(
     val sourceRevision: String,
     val sourceUrl: String,
     val generations: List<FleetGenerationConfig>,
+)
+
+/**
+ * 열차번호를 편성번호 표기로 바꾸는 규칙.
+ *
+ * <p>
+ * 두 노선 모두 실시간 API 가 편성번호의 숫자만 준다. 신분당선의 1~23 은 편성번호 D01~D23 이고,
+ * 용인경전철의 1~30 은 차호 Y101~Y130 이다(DESIGN.md 2.2, 2.4).
+ */
+data class TrainNoConfig(
+    /** 편성번호 앞에 붙이는 글자. 신분당선은 D, 용인경전철은 Y 다. */
+    val prefix: String,
+    /** 열차번호에 더하는 수. 용인경전철은 백 자리에 1이 붙어 100 을 더한다. */
+    val offset: Int = 0,
+    /** 더한 수를 채울 자릿수. 신분당선은 2, 용인경전철은 3 이다. */
+    val digits: Int,
 )
 
 data class FleetGenerationConfig(

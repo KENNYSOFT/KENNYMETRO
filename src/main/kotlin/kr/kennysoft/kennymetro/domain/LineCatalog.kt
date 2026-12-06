@@ -3,6 +3,7 @@ package kr.kennysoft.kennymetro.domain
 import kr.kennysoft.kennymetro.config.FleetConfig
 import kr.kennysoft.kennymetro.config.LineConfig
 import kr.kennysoft.kennymetro.config.MetroProperties
+import kr.kennysoft.kennymetro.config.TrainNoConfig
 import org.springframework.stereotype.Component
 import kotlin.math.abs
 
@@ -171,6 +172,7 @@ class LineCatalog(properties: MetroProperties) {
             focusTo = bounds.lastOrNull(),
             keyStations = keyStations,
             fleet = fleet?.toFleet(slug),
+            trainNoFormat = trainNo?.toFormat(slug),
             termini = ends.toSet(),
             anchors = anchors,
             upAnchors = beyondUp.toSet(),
@@ -221,6 +223,13 @@ class LineCatalog(properties: MetroProperties) {
             sourceUrl = sourceUrl,
             generations = sorted.map { FleetGeneration(it.label, it.color, it.from, it.to, it.note, it.url) },
         )
+    }
+
+    private fun TrainNoConfig.toFormat(slug: String): TrainNoFormat {
+        require(prefix.isNotBlank()) { "$slug: train-no 의 prefix 가 비었다" }
+        require(digits in 1..4) { "$slug: train-no 의 digits 가 1~4 가 아니다: $digits" }
+        require(offset >= 0) { "$slug: train-no 의 offset 이 음수다: $offset" }
+        return TrainNoFormat(prefix, offset, digits)
     }
 }
 
