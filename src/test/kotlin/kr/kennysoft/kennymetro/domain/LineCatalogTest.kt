@@ -119,7 +119,9 @@ class LineCatalogTest : FreeSpec({
         catalog.viewsNamed("2호선 신정지선").map { it.slug } shouldBe listOf("line2-sinjeong")
         catalog.viewsNamed("5호선 (방화 방면)").map { it.slug } shouldBe listOf("line5-hanam", "line5-macheon")
         catalog.viewsNamed("인천1호선").map { it.slug } shouldBe listOf("incheon1")
-        catalog.viewsNamed("김포 골드라인").shouldBeEmpty()
+        // 환승 표는 띄어 쓴 "김포 골드라인" 으로 적지만 우리 노선 이름은 "김포골드라인" 이다.
+        catalog.viewsNamed("김포 골드라인").map { it.slug } shouldBe listOf("gimpo-goldline")
+        catalog.viewsNamed("의정부경전철").map { it.slug } shouldBe listOf("uijeongbu-lrt")
     }
 
     "노선마다 이름이 다른 환승역을 같은 역으로 본다" {

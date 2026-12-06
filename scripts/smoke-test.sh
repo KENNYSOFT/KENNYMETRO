@@ -150,11 +150,13 @@ echo "$GYEONGBU" | grep -q '"station":"수원"' || fail "나눠 쓰는 환승 �
 # 노선 목록. lines.yml 이 native image 에 실리지 않으면 여기가 빈다.
 LINES=$(curl -sf "$BASE/api/lines") || fail "노선 목록을 받지 못했다"
 echo "$LINES" | grep -q '"lines":\[\]' && fail "노선이 비었다. lines.yml 이 native image 에 실리지 않았다"
-for slug in shinbundang line2 line9 suinbundang everline incheon1 line1-gwangmyeong; do
+for slug in shinbundang line2 line9 suinbundang everline incheon1 gimpo-goldline uijeongbu-lrt line1-gwangmyeong; do
   echo "$LINES" | grep -q "\"slug\":\"$slug\"" || fail "$slug 노선이 목록에 없다: $LINES"
 done
-# 화면은 이 값으로 열차를 부를지 정한다. 빠지면 인천 노선이 열차 0대로만 보인다.
-echo "$LINES" | grep -q '"slug":"incheon1"[^}]*"live":false' || fail "실시간 위치가 없는 노선이 표시되지 않았다: $LINES"
+# 화면은 이 값으로 열차를 부를지 정한다. 빠지면 실시간 위치가 없는 노선이 열차 0대로만 보인다.
+for slug in incheon1 gimpo-goldline uijeongbu-lrt; do
+  echo "$LINES" | grep -q "\"slug\":\"$slug\"[^}]*\"live\":false" || fail "$slug 이 실시간 위치가 없는 노선으로 표시되지 않았다: $LINES"
+done
 # 편성 차수는 신분당선에만 있다. 이 값이 빠지면 화면에서 색 구분이 통째로 사라진다.
 echo "$LINES" | grep -q '"generations":\[' || fail "편성 차수가 응답에 없다: $LINES"
 # 프리셋이 없으면 처음 방문한 화면이 통째로 빈다.
