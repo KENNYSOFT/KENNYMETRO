@@ -110,7 +110,7 @@ UISINSEOL=$(curl -sf "$BASE/api/lines/uisinseol/trains") || fail "우이신설�
 echo "$UISINSEOL" | grep -q '"trainNo":"1147","currentStation":"가오리","destination":null,"direction":"UP"' \
   || fail "시간표가 없는 노선에서 종착역을 비우고 updnLine 으로 방향을 정하지 못했다: $UISINSEOL"
 # 실시간 위치를 받을 곳이 없는 노선. 불려도 아무 데도 호출하지 않고 빈 목록을 준다. 아래 호출 수가 이것을 함께 본다.
-INCHEON=$(curl -sf "$BASE/api/lines/incheon1/trains") || fail "인천1호선 열차 목록을 받지 못했다"
+INCHEON=$(curl -sf "$BASE/api/lines/incheon1/trains") || fail "인천 1호선 열차 목록을 받지 못했다"
 echo "$INCHEON" | grep -q '"trains":\[\]' || fail "실시간 위치가 없는 노선이 빈 목록이 아니다: $INCHEON"
 # 광명셔틀이 실시간 위치에 오지 않는 금천구청과 광명 사이에서는 역별 시간표로 자리를 계산해 그린다
 # (DESIGN.md 2.2.3). stub 의 시간표에서 셔틀 7012 는 2분 전에 광명을 떠났다. 같은 선로를 지나는 실시간

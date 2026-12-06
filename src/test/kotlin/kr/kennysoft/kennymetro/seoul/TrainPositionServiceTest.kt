@@ -135,7 +135,7 @@ class TrainPositionServiceTest : FreeSpec({
     }
 
     "실시간 위치를 받을 곳이 없는 노선은 아무 데도 부르지 않고 빈 목록을 준다" {
-        // given - 인천1호선은 서울시 API 에 없고 인천교통공사도 실시간 위치를 내지 않는다.
+        // given - 인천 1호선은 서울시 API 에 없고 인천교통공사도 실시간 위치를 내지 않는다.
         val service = service()
 
         // when

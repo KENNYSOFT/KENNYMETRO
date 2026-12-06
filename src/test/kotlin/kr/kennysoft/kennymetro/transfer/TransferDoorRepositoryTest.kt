@@ -105,7 +105,7 @@ class TransferDoorRepositoryTest : FreeSpec({
     }
 
     "모든 문과 이어진 문 범위를 가린다" {
-        // given - 4호선 금정은 1호선과 승강장을 나눠 쓰고, 한대앞은 수인분당선과 승강장 일부를 나눠 쓴다.
+        // given - 4호선 금정은 1호선과 승강장을 나눠 쓰고, 한대앞은 수인·분당선과 승강장 일부를 나눠 쓴다.
         val line4 = repository.findByLine(TestLines.bySlug("line4")).stations
         val geumjeong = line4.single { it.station == "금정" }.doors
             .single { it.trainDirection == "불암산" && it.targetDirection == "청량리/광운대" }
@@ -174,7 +174,7 @@ class TransferDoorRepositoryTest : FreeSpec({
     }
 
     "방면 없는 줄은 열차가 들어오는 쪽에만 둔다" {
-        // given - 수인분당선 청량리와 인천은 노선 끝이라 열차가 한쪽으로만 들어온다.
+        // given - 수인·분당선 청량리와 인천은 노선 끝이라 열차가 한쪽으로만 들어온다.
         val stations = repository.findByLine(TestLines.bySlug("suinbundang")).stations
 
         // when
@@ -223,8 +223,8 @@ class TransferDoorRepositoryTest : FreeSpec({
         nextOf("line5-hanam", "까치산") shouldBe setOf("2호선 신정지선" to "신도림" to "신정네거리")
         // 1호선은 계통마다 뷰가 있어도 종로3가에서는 두 뷰 모두 종각으로 간다.
         nextOf("line3", "종로3가") shouldContainAll setOf("1호선" to "인천/신창/서동탄" to "종각")
-        // 실시간 위치가 없는 노선도 역 목록이 있으면 풀린다. 7호선 부평구청에서 인천1호선으로 갈아탄다.
-        nextOf("line7", "부평구청") shouldContainAll setOf("인천1호선" to "계양" to "갈산", "인천1호선" to "송도달빛축제공원" to "부평시장")
+        // 실시간 위치가 없는 노선도 역 목록이 있으면 풀린다. 7호선 부평구청에서 인천 1호선으로 갈아탄다.
+        nextOf("line7", "부평구청") shouldContainAll setOf("인천 1호선" to "계양" to "갈산", "인천 1호선" to "송도달빛축제공원" to "부평시장")
         // 광명셔틀은 그 뷰의 이름으로 찾는다. 금천구청에서 광명 방면은 바로 광명이다.
         nextOf("line1-gyeongbu", "금천구청") shouldContainAll setOf("1호선 광명셔틀" to "광명" to "광명")
     }

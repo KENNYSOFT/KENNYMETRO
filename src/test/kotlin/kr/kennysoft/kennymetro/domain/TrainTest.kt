@@ -71,8 +71,8 @@ class TrainTest : FreeSpec({
     }
 
     "같은 선로를 쓰는 다른 노선 열차가 섞여 오면 제외한다" {
-        // given - 4647 은 2026-10-31 20:16 에 수인분당선 응답으로 온 오이도행 4호선 열차다. 수인분당선은 한대앞에서
-        // 오이도까지 4호선과 선로를 같이 쓴다. 수인분당선 열차는 6000번대이고, 버스 파업 때 더한 임시 열차는
+        // given - 4647 은 2026-10-31 20:16 에 수인·분당선 응답으로 온 오이도행 4호선 열차다. 수인·분당선은 한대앞에서
+        // 오이도까지 4호선과 선로를 같이 쓴다. 수인·분당선 열차는 6000번대이고, 버스 파업 때 더한 임시 열차는
         // 코레일 시각표에 K9652 처럼 9000번대로 적혀 있다.
         val suinbundang = TestLines.bySlug("suinbundang")
         val line4Train = position(current = "초지", terminal = "오이도", updnLine = "1", trainNo = "4647")
@@ -146,7 +146,7 @@ class TrainTest : FreeSpec({
         // when
         val train = dto.toTrain(TestLines.shinbundang)!!
 
-        // then - 흐른 초와 구간 소요시간은 용인경전철만 준다.
+        // then - 흐른 초와 구간 소요시간은 용인 에버라인만 준다.
         train.status.shouldBeNull()
         train.elapsedSeconds.shouldBeNull()
         train.segmentSeconds.shouldBeNull()

@@ -81,7 +81,7 @@ class LineCatalogTest : FreeSpec({
     }
 
     "차수 출처가 없는 노선에는 차수가 없다" {
-        // given & when & then - 용인경전철도 열차번호가 편성번호지만 차수를 나눌 출처가 없다.
+        // given & when & then - 용인 에버라인도 열차번호가 편성번호지만 차수를 나눌 출처가 없다.
         TestLines.line2.fleet.shouldBeNull()
         TestLines.everline.fleet.shouldBeNull()
     }
@@ -99,12 +99,12 @@ class LineCatalogTest : FreeSpec({
 
     "환승 노선 색의 키가 온전히 들어온다" {
         // given - Spring 의 relaxed binding 은 맵 키에서 한글을 떼어낸다. 키를 대괄호로
-        // 감싸지 않으면 1호선과 인천1호선이 둘 다 "1" 로 뭉개져 색이 뒤바뀐다.
+        // 감싸지 않으면 1호선과 인천 1호선이 둘 다 "1" 로 뭉개져 색이 뒤바뀐다.
         val colors = TestLines.catalog.transferColors()
 
-        // when & then
-        colors.keys.shouldContainAll("1호선", "인천1호선")
-        colors["1호선"] shouldNotBe colors["인천1호선"]
+        // when & then - 옛 API 이름 키와 새 표시 이름 키가 함께 있어야 한다.
+        colors.keys.shouldContainAll("1호선", "인천1호선", "인천 1호선")
+        colors["1호선"] shouldNotBe colors["인천 1호선"]
         // 뭉개진 키끼리는 나중에 적은 색이 앞의 것을 덮어 수가 준다.
         colors.size shouldBeGreaterThanOrEqual 20
     }
@@ -119,9 +119,38 @@ class LineCatalogTest : FreeSpec({
         catalog.viewsNamed("2호선 신정지선").map { it.slug } shouldBe listOf("line2-sinjeong")
         catalog.viewsNamed("5호선 (방화 방면)").map { it.slug } shouldBe listOf("line5-hanam", "line5-macheon")
         catalog.viewsNamed("인천1호선").map { it.slug } shouldBe listOf("incheon1")
-        // 환승 표는 띄어 쓴 "김포 골드라인" 으로 적지만 우리 노선 이름은 "김포골드라인" 이다.
+        catalog.viewsNamed("인천 1호선").map { it.slug } shouldBe listOf("incheon1")
+        // 환승 표는 띄어 쓴 "김포 골드라인" 으로 적지만 API 이름은 "김포골드라인" 이다.
         catalog.viewsNamed("김포 골드라인").map { it.slug } shouldBe listOf("gimpo-goldline")
+        catalog.viewsNamed("김포골드라인").map { it.slug } shouldBe listOf("gimpo-goldline")
         catalog.viewsNamed("의정부경전철").map { it.slug } shouldBe listOf("uijeongbu-lrt")
+        catalog.viewsNamed("의정부 경전철").map { it.slug } shouldBe listOf("uijeongbu-lrt")
+        // 화면 이름에 가운뎃점이 들어가도 지선 뷰의 괄호 부기를 떼고 함께 찾는다.
+        catalog.viewsNamed("경의중앙선").map { it.slug } shouldBe listOf("gyeongui", "gyeongui-seoul")
+        catalog.viewsNamed("경의·중앙선").map { it.slug } shouldBe listOf("gyeongui", "gyeongui-seoul")
+        catalog.viewsNamed("수인분당선").map { it.slug } shouldBe listOf("suinbundang")
+        catalog.viewsNamed("수인·분당선").map { it.slug } shouldBe listOf("suinbundang")
+        catalog.viewsNamed("용인경전철").map { it.slug } shouldBe listOf("everline")
+        catalog.viewsNamed("용인 에버라인").map { it.slug } shouldBe listOf("everline")
+    }
+
+    "화면 이름과 API 이름을 따로 둔다" {
+        // given & when & then - 화면과 환승 표는 나무위키 표기를 쓰고, API 는 API 이름을 쓴다.
+        TestLines.bySlug("gyeongui").name shouldBe "경의·중앙선"
+        TestLines.bySlug("gyeongui").apiName shouldBe "경의중앙선"
+        TestLines.bySlug("gyeongui-seoul").name shouldBe "경의·중앙선 (서울역)"
+        TestLines.bySlug("suinbundang").name shouldBe "수인·분당선"
+        TestLines.bySlug("suinbundang").apiName shouldBe "수인분당선"
+        TestLines.everline.name shouldBe "용인 에버라인"
+        TestLines.everline.apiName shouldBe "용인경전철"
+        TestLines.bySlug("incheon1").name shouldBe "인천 1호선"
+        TestLines.bySlug("incheon1").apiName shouldBe "인천1호선"
+        TestLines.bySlug("incheon2").name shouldBe "인천 2호선"
+        TestLines.bySlug("incheon2").apiName shouldBe "인천2호선"
+        TestLines.bySlug("gimpo-goldline").name shouldBe "김포 골드라인"
+        TestLines.bySlug("gimpo-goldline").apiName shouldBe "김포골드라인"
+        TestLines.bySlug("uijeongbu-lrt").name shouldBe "의정부 경전철"
+        TestLines.bySlug("uijeongbu-lrt").apiName shouldBe "의정부경전철"
     }
 
     "노선마다 이름이 다른 환승역을 같은 역으로 본다" {

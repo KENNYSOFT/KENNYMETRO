@@ -94,7 +94,11 @@ class LineCatalog(properties: MetroProperties) {
      */
     fun viewsNamed(name: String): List<Line> {
         val base = name.substringBefore(" (").trim()
-        return lines.filter { compact(it.name) == compact(name) || it.apiName == base }
+        return lines.filter {
+            compact(it.name) == compact(name) ||
+                compact(it.name.substringBefore(" (").trim()) == compact(base) ||
+                it.apiName == base
+        }
     }
 
     private fun compact(name: String) = name.filterNot { it == '(' || it == ')' || it.isWhitespace() }

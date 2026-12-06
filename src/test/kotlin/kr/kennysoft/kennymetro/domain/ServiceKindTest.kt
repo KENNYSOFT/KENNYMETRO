@@ -12,8 +12,8 @@ import kr.kennysoft.kennymetro.seoul.TrainPositionDto
 class ServiceKindTest : FreeSpec({
 
     "평소 종착역보다 먼저 끝나면 단축이고 더 가면 연장이다" {
-        // given - 경의중앙선 동쪽은 용문에서 돌아가는 열차가 평소 운행이고, 팔당에서 돌아가는 열차는 열에 하나,
-        // 지평까지 가는 열차는 그보다 드물다. 수인분당선은 왕십리에서 돌아가고 청량리까지 가는 열차는 드물다.
+        // given - 경의·중앙선 동쪽은 용문에서 돌아가는 열차가 평소 운행이고, 팔당에서 돌아가는 열차는 열에 하나,
+        // 지평까지 가는 열차는 그보다 드물다. 수인·분당선은 왕십리에서 돌아가고 청량리까지 가는 열차는 드물다.
         // 경춘선은 상봉에서 돌아가는 열차가 열에 여덟이고 청량리까지 가는 열차가 열에 둘이다.
         val gyeongui = TestLines.bySlug("gyeongui")
         val suinbundang = TestLines.bySlug("suinbundang")
@@ -31,7 +31,7 @@ class ServiceKindTest : FreeSpec({
         train(gyeongchun, "상봉", "마석")?.service shouldBe ServiceKind.SHORT
     }
 
-    "문산 북쪽 임진강까지 가는 드문 열차는 연장이고 문산행은 두 경의중앙선 뷰 모두 평소 운행이다" {
+    "문산 북쪽 임진강까지 가는 드문 열차는 연장이고 문산행은 두 경의·중앙선 뷰 모두 평소 운행이다" {
         // given - 운천과 임진강은 문산 북쪽의 경의선 역이다. 서울역 쪽 뷰는 평소 종착역을 적지 않으면 목록 끝인
         // 임진강이 평소 종착역이 되어 문산행이 단축으로 칠해진다.
         val gyeongui = TestLines.bySlug("gyeongui")
@@ -46,8 +46,8 @@ class ServiceKindTest : FreeSpec({
     }
 
     "중간에서 돌아가는 열차가 양 끝까지 가는 열차만큼 많으면 그 역도 평소 종착역이다" {
-        // given - 7호선은 도봉산과 온수에서, 1호선은 청량리에서, 수인분당선은 죽전, 고색, 오이도에서, 경의중앙선은
-        // 덕소에서 돌아가는 열차가 늘 다닌다. 수인분당선 오이도행은 인천과 오이도 사이만 오가는 열차다.
+        // given - 7호선은 도봉산과 온수에서, 1호선은 청량리에서, 수인·분당선은 죽전, 고색, 오이도에서, 경의·중앙선은
+        // 덕소에서 돌아가는 열차가 늘 다닌다. 수인·분당선 오이도행은 인천과 오이도 사이만 오가는 열차다.
         // 그보다 드문 회차(7호선 수락산, 1호선 의정부와 구로)는 그 너머로 가는 사람이 타면 안 되므로 단축이다.
         val line7 = TestLines.bySlug("line7")
         val gyeongbu = TestLines.bySlug("line1-gyeongbu")
@@ -107,7 +107,7 @@ class ServiceKindTest : FreeSpec({
     }
 
     "목록 끝 역을 지나 목록 밖으로 가면 연장이고 목록 중간의 역에서 빠지면 다른 계통이다" {
-        // given - 경춘선 용산행은 목록 끝인 청량리를 지나 경의중앙선 선로로 더 간다. 광운대행은 가장 바깥 평소
+        // given - 경춘선 용산행은 목록 끝인 청량리를 지나 경의·중앙선 선로로 더 간다. 광운대행은 가장 바깥 평소
         // 종착역인 상봉에 선 뒤 망우선으로 빠져, 청량리행처럼 중랑으로 가지 않는다.
         val line = TestLines.bySlug("gyeongchun")
 
