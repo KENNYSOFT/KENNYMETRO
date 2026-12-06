@@ -97,17 +97,17 @@ echo "$BODY" | grep -q '"displayNo":"D11"' || fail "신분당선 차호가 D11 �
 # 진입, 도착, 출발. 화면이 역과 역 사이에 그리는 근거라 빠지면 모든 열차가 역에 선 것으로 보인다.
 echo "$BODY" | grep -q '"trainNo":"11"[^}]*"status":"DEPARTED"' || fail "11번 열차의 출발 상태가 응답에 없다: $BODY"
 echo "$BODY" | grep -q '"trainNo":"13"' && fail "종착 처리 중인 13번이 응답에 들어갔다: $BODY"
-echo "$BODY" | grep -q '"trainNo":"12","currentStation":"광교","destination":"신사","direction":"UP"' \
+echo "$BODY" | grep -q '"trainNo":"12"[^}]*"currentStation":"광교","destination":"신사","direction":"UP"' \
   || fail "회차 대기 열차의 방향이 UP 이 아니다: $BODY"
 
 # 종착역이 다음 운행 것으로 앞서 바뀐 열차. 시간표가 있는 노선은 stub 의 동대입구 하행 시간표로
 # 종착역을 되돌리고, 없는 노선은 updnLine 으로 방향만 정하고 종착역을 비운다. 시간표 응답 DTO 도
 # 실시간 위치처럼 native 에서만 역직렬화가 깨질 수 있어 바이너리로 본다.
 LINE3=$(curl -sf "$BASE/api/lines/line3/trains") || fail "3호선 열차 목록을 받지 못했다"
-echo "$LINE3" | grep -q '"trainNo":"3423","currentStation":"동대입구","destination":"약수","direction":"DOWN"' \
+echo "$LINE3" | grep -q '"trainNo":"3423"[^}]*"currentStation":"동대입구","destination":"약수","direction":"DOWN"' \
   || fail "시간표로 종착역을 되돌리지 못했다: $LINE3"
 UISINSEOL=$(curl -sf "$BASE/api/lines/uisinseol/trains") || fail "우이신설선 열차 목록을 받지 못했다"
-echo "$UISINSEOL" | grep -q '"trainNo":"1147","currentStation":"가오리","destination":null,"direction":"UP"' \
+echo "$UISINSEOL" | grep -q '"trainNo":"1147"[^}]*"currentStation":"가오리","destination":null,"direction":"UP"' \
   || fail "시간표가 없는 노선에서 종착역을 비우고 updnLine 으로 방향을 정하지 못했다: $UISINSEOL"
 # 실시간 위치를 받을 곳이 없는 노선. 불려도 아무 데도 호출하지 않고 빈 목록을 준다. 아래 호출 수가 이것을 함께 본다.
 INCHEON=$(curl -sf "$BASE/api/lines/incheon1/trains") || fail "인천 1호선 열차 목록을 받지 못했다"
@@ -116,7 +116,7 @@ echo "$INCHEON" | grep -q '"trains":\[\]' || fail "실시간 위치가 없는 �
 # (DESIGN.md 2.2.3). stub 의 시간표에서 셔틀 7012 는 2분 전에 광명을 떠났다. 같은 선로를 지나는 실시간
 # 열차는 시간표로 그린 열차가 아니다.
 SHUTTLE=$(curl -sf "$BASE/api/lines/line1-gwangmyeong/trains") || fail "광명셔틀 열차 목록을 받지 못했다"
-echo "$SHUTTLE" | grep -q '"trainNo":"7012","currentStation":"광명","destination":"영등포","direction":"UP"[^}]*"status":"DEPARTED"[^}]*"scheduled":true' \
+echo "$SHUTTLE" | grep -q '"trainNo":"7012"[^}]*"currentStation":"광명","destination":"영등포","direction":"UP"[^}]*"status":"DEPARTED"[^}]*"scheduled":true' \
   || fail "광명셔틀을 시간표로 그리지 못했다: $SHUTTLE"
 echo "$SHUTTLE" | grep -q '"trainNo":"0707"[^}]*"scheduled":false' || fail "실시간 열차가 응답에 없다: $SHUTTLE"
 # 실시간 위치의 directAt 값은 노선마다 뜻이 다르다(DESIGN.md 2.2). 경춘선은 9 가 ITX-청춘이고, 공항철도는 1 이
